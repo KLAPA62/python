@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: postgres_employees
+    # a ${...} értékeket a docker compose a mellette lévő .env fájlból veszi
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "${DB_PORT}:5432"
+    volumes:
+      # az init.sql az első indításkor lefut: létrehozza a táblát és betölti a CSV-t
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ./employees.csv:/data/employees.csv:ro
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: mailpit
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: 1
+      MP_SMTP_AUTH_ALLOW_INSECURE: 1
+    ports:
+      - "1025:1025" # SMTP
+      - "8025:8025" # webes felület

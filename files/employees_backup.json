@@ -1,0 +1,29 @@
+[
+    {
+        "id": 1,
+        "first_name": "John",
+        "last_name": "Doe",
+        "email": "johndoe@company.org",
+        "gender": "Male",
+        "yearly_salary": 78395,
+        "years_of_experience": 23
+    },
+    {
+        "id": 2,
+        "first_name": "Jane",
+        "last_name": "Doe",
+        "email": "janedoe@company.org",
+        "gender": "Female",
+        "yearly_salary": 65789,
+        "years_of_experience": 19
+    },
+    {
+        "id": 3,
+        "first_name": "Robert",
+        "last_name": "Smith",
+        "email": "robert.smith@company.org",
+        "gender": "Male",
+        "yearly_salary": 82500,
+        "years_of_experience": 15
+    }
+]
